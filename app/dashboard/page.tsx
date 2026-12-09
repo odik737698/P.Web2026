@@ -1,6 +1,8 @@
 
 // File: src/app/dashboard/page.tsx
 
+export const instant = false;
+
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { logoutAction } from "@/action/auth";

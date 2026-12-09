@@ -19,6 +19,7 @@ model User {
   name String
   email String @unique
   password String
+  nim String?
   role String @default("Mahasiswa")
   createdAt DateTime @default(now())
 }

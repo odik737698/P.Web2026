@@ -9,6 +9,8 @@ FormData) {
  const name = formData.get("name") as string;
  const email = formData.get("email") as string;
  const password = formData.get("password") as string;
+ const nimRaw = formData.get("nim") as string;
+ const nim = nimRaw && nimRaw.trim() !== "" ? nimRaw.trim() : null;
  if (!name || !email || !password) {
  return { error: "Semua kolom wajib diisi!" };
  }
@@ -21,7 +23,7 @@ FormData) {
  }
  const hashedPassword = await bcrypt.hash(password, 10);
  await prisma.user.create({
- data: { name, email, password: hashedPassword },
+ data: { name, email, password: hashedPassword, nim },
  });
  redirect("/login");
 }
@@ -43,6 +45,7 @@ export async function loginAction(prevState: { error?: string } | undefined, for
  id: user.id,
  name: user.name,
  email: user.email,
+ nim: user.nim,
  role: user.role,
  loginAt: new Date().toISOString(),
  });
